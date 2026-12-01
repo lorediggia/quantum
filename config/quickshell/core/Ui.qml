@@ -9,7 +9,7 @@ Singleton {
         launcher: "󰏗", audio: "󰕾", wifi: "󰖩", bluetooth: "󰂯",
         notifications: "󰂚", power: "󰐥", settings: "󰒓", wallpapers: "󰸉",
         overview: "󰖯", sidebar: "󱂬", caffeine: "󰛊",
-        stickers: "󰞅", profile: "󰗑", gamemode: "󰊴", update: "󰚰"
+        stickers: "󰞅", profile: "󰗑", gamemode: "󰊴", update: "󰚰", battery: "󰁹"
     })
     property string open: ""
 

@@ -12,7 +12,7 @@ Singleton {
     readonly property int percent: hasBattery ? Math.round(bat.percentage * 100) : -1
     readonly property bool charging: hasBattery && (bat.state === UPowerDeviceState.Charging || bat.state === UPowerDeviceState.FullyCharged)
     readonly property string pct: hasBattery ? percent + "%" : ""
-    readonly property string icon: !hasBattery ? "󰐥" : charging ? "󰂄"
+    readonly property string icon: charging ? "󰂄"
         : ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"][Math.round(percent / 10)]
 
     property int warned: 100

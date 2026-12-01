@@ -5,7 +5,7 @@ import qs.services
 import qs.widgets
 
 ListView {
-    height: 4 * 66
+    height: 66
     interactive: false
     model: Notifs.toasts
 

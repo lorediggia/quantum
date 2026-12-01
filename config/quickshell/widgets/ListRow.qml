@@ -23,11 +23,12 @@ Tile {
             radius: 10
             color: lr.active ? Theme.accA(0.2) : Theme.fgA(0.05)
             T {
+                id: glyph
                 anchors.centerIn: parent
                 text: lr.busy ? "󰑐" : lr.icon
                 color: lr.active ? Theme.accent : Theme.fgA(0.5)
                 font.pixelSize: 15
-                RotationAnimation on rotation { running: lr.busy; loops: Animation.Infinite; from: 0; to: 360; duration: 900; onStopped: target.rotation = 0 }
+                RotationAnimator on rotation { running: lr.busy; loops: Animation.Infinite; from: 0; to: 360; duration: 900; onStopped: glyph.rotation = 0 }
             }
         }
         ColumnLayout {

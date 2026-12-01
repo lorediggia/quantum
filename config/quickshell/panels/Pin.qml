@@ -10,26 +10,22 @@ Panel {
     property string app: ""
     property string icon: ""
     property int mine: -2
-    property bool loading: false
     readonly property var picks: app || fCmd.text || !fName.text ? [] : Apps.search(fName.text).slice(0, 6)
     readonly property bool ok: fName.text !== "" && (fCmd.text !== "" || app !== "")
-    readonly property string home: Cfg.home
 
     implicitWidth: 440
     spacing: 12
 
     function load() {
         if (!t || t.index === mine) return
-        loading = true
         const r = Desktop.icons[t.index] ?? {}
         fName.text = r.name ?? ""; fCmd.text = r.cmd ?? ""; app = r.app ?? ""; icon = r.icon ?? ""
         mine = t.index
-        loading = false
         later.stop()
         fName.grab()
     }
     function apply() {
-        if (loading || !t || !ok) return
+        if (!t || !ok) return
         const row = { name: fName.text, icon, cmd: fCmd.text, app: fCmd.text ? "" : app, col: t.col, row: t.row }
         if (t.index >= 0) return Desktop.put(t.index, row)
         Desktop.put(-1, row)
@@ -37,10 +33,10 @@ Panel {
         Desktop.target = { index: mine, col: t.col, row: t.row }
     }
     function pick(e) { app = e.id; fName.text = e.name; apply() }
-    function tilde(p) { return p.startsWith(home + "/") ? "~" + p.slice(home.length) : p }
+    function tilde(p) { return p.startsWith(Cfg.home + "/") ? "~" + p.slice(Cfg.home.length) : p }
     function choose() {
         Desktop.picking = true
-        Util.run(["zenity", "--file-selection", "--filename=" + home + "/pictures/", "--file-filter=*.png *.svg *.jpg *.jpeg *.webp *.gif"], out => {
+        Util.run(["zenity", "--file-selection", "--filename=" + Cfg.home + "/pictures/", "--file-filter=*.png *.svg *.jpg *.jpeg *.webp *.gif"], out => {
             Desktop.picking = false
             if (out.trim()) icon = tilde(out.trim())
         })

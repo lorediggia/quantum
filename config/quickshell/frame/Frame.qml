@@ -15,7 +15,7 @@ PanelWindow {
     readonly property real drawerH: height - edge - 70 - drawerY
 
     WlrLayershell.namespace: "quickshell-frame"
-    WlrLayershell.layer: raised.p > 0 || Notifs.urgent ? WlrLayer.Overlay : WlrLayer.Top
+    WlrLayershell.layer: raised.p > 0 || Notifs.toasts.count > 0 ? WlrLayer.Overlay : WlrLayer.Top
     WlrLayershell.keyboardFocus: Desktop.picking ? WlrKeyboardFocus.None : panels.open || wallpapers.open ? WlrKeyboardFocus.Exclusive : Ui.open ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
     exclusionMode: ExclusionMode.Ignore
     anchors { top: true; bottom: true; left: true; right: true }

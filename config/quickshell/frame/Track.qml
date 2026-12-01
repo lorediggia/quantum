@@ -9,6 +9,8 @@ Tile {
     visible: Cfg.bar.media && Media.title !== "" && room > 80
     width: art.width + title.width + 20
     radius: height * 0.36
+    opacity: Media.playing ? 1 : 0.55
+    Behavior on opacity { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
     onClicked: once.running ? (once.stop(), Media.next()) : once.start()
     onRightClicked: Ui.toggle("sidebar")
     Timer { id: once; interval: 230; onTriggered: Media.toggle() }
@@ -20,7 +22,6 @@ Tile {
         width: Math.min(implicitWidth, tr.room - tr.height - 20)
         text: Media.title
         elide: Text.ElideRight
-        opacity: Media.playing ? 1 : 0.5
         font { pixelSize: 12; weight: Font.Medium }
     }
 }

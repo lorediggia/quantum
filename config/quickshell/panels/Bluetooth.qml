@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import qs.core
 import qs.services
 import qs.widgets
 
@@ -9,6 +8,7 @@ Panel {
     Head {
         icon: Bt.icon
         title: !Bt.adapter ? "no adapter" : !Bt.on ? "off" : Bt.connected ? Bt.connected + " connected" : "on"
+        Refresh { visible: Bt.on; onClicked: Bt.rescan() }
         Toggle { visible: Bt.adapter !== null; checked: Bt.on; onClicked: Bt.setPower(!Bt.on) }
     }
 

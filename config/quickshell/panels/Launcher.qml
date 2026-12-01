@@ -33,6 +33,7 @@ Panel {
         clip: true
         spacing: 4
         model: lc.apps
+        reuseItems: true
         highlightMoveDuration: 150
         highlightMoveVelocity: -1
         highlight: Rectangle { radius: 12; color: Theme.accA(0.13) }

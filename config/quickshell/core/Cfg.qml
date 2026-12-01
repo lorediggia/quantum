@@ -42,7 +42,7 @@ Singleton {
                 property int drawerW: 320
             }
             property JsonObject bar: JsonObject {
-                property var buttons: ["wifi", "bluetooth", "audio", "power", "caffeine", "settings"]
+                property var buttons: ["wifi", "bluetooth", "audio", "battery", "power", "caffeine", "settings"]
                 property int wsCount: 10
                 property bool japanese: false
                 property bool appName: true

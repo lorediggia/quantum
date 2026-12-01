@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Networking
-import qs.core
 import qs.services
 import qs.widgets
 
@@ -18,6 +17,7 @@ Panel {
     Head {
         icon: Net.icon
         title: !Net.on ? "off" : Net.active?.name ?? "disconnected"
+        Refresh { visible: Net.on; onClicked: Net.rescan() }
         Toggle { checked: Net.on; onClicked: Networking.wifiEnabled = !Net.on }
     }
     RowLayout {

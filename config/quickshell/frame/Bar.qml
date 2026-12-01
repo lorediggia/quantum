@@ -91,14 +91,14 @@ Item {
             id: pills
             spacing: 6
             Repeater {
-                model: bar.opt.buttons
+                model: bar.opt.buttons.filter(b => b !== "battery" || Power.hasBattery)
                 Btn {
                     id: pill
                     required property string modelData
                     plain: true
                     size: bar.pill
                     icon: Act.icon(modelData)
-                    label: modelData === "power" ? Power.pct : ""
+                    label: modelData === "battery" ? Power.pct : ""
                     active: Ui.open === modelData
                     lit: modelData === "caffeine" && Caffeine.active
                     onClicked: Act.run(modelData)

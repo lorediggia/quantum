@@ -20,6 +20,7 @@ Singleton {
         if (enable) Util.spawn(["rfkill", "unblock", "bluetooth"])
         if (adapter) adapter.enabled = enable
     }
+    function rescan() { Util.spawn(["bluetoothctl", "--timeout", "10", "scan", "on"]) }
     function busy(d) { return d.pairing || d.state === BluetoothDeviceState.Connecting || d.state === BluetoothDeviceState.Disconnecting }
     function activate(d) {
         if (d.connected) d.disconnect()
