@@ -6,35 +6,21 @@ import qs.widgets
 
 Item {
     id: wp
-    readonly property int gap: 16
-    implicitWidth: 3 * grid.cellWidth + gap
-    implicitHeight: 2 * grid.cellHeight + gap
-
+    implicitWidth: 3 * grid.cellWidth + 16; implicitHeight: 2 * grid.cellHeight + 16
     GridView {
         id: grid
-        anchors { fill: parent; margins: wp.gap / 2 }
-        clip: true
-        cellWidth: 220 + wp.gap
-        cellHeight: 130 + wp.gap
-        model: FolderListModel {
-            folder: "file://" + Util.expand(Cfg.wallDir)
-            nameFilters: ["*.jpg", "*.jpeg", "*.png", "*.webp"]
-            caseSensitive: false
-            showDirs: false
-        }
+        anchors { fill: parent; margins: 8 }
+        clip: true; cellWidth: 236; cellHeight: 146
+        model: FolderListModel { folder: "file://" + Util.expand(Cfg.wallDir); nameFilters: ["*.jpg", "*.jpeg", "*.png", "*.webp"]; caseSensitive: false; showDirs: false }
         delegate: Tile {
             id: cell
             required property string filePath
             required property url fileUrl
-            width: grid.cellWidth
-            height: grid.cellHeight
+            width: grid.cellWidth; height: grid.cellHeight
             onClicked: { Util.spawn(["wallpaper", filePath]); Ui.close() }
-
             ClippingRectangle {
-                anchors { fill: parent; margins: wp.gap / 2 }
-                radius: 14
-                color: Theme.fgA(0.05)
-                scale: cell.pressed ? 0.96 : cell.hovered ? 1.04 : 1
+                anchors { fill: parent; margins: 8 }
+                radius: 14; color: Theme.fgA(0.05); scale: cell.pressed ? 0.96 : cell.hovered ? 1.04 : 1
                 Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
                 Image { anchors.fill: parent; source: cell.fileUrl; fillMode: Image.PreserveAspectCrop; asynchronous: true; sourceSize: Qt.size(width, height) }
             }

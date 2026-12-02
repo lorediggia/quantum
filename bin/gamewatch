@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+exec 9>"$XDG_RUNTIME_DIR/gamewatch.lock"
+flock -n 9 || exit 0
+mode=(off on) g=0
+game() { pgrep -f 'SteamLaunch AppId=[0-9]' >/dev/null || hyprctl clients | grep -qE '^\s*class: (steam_app_.*|gamescope|.*\.exe)$'; }
+sync() { local now=0; game && now=1; ((now == g)) || gamemode ${mode[now]}; g=$now last=$SECONDS; }
+exec < <(socat -u UNIX-CONNECT:"$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock" -)
+sync
+while :; do
+    if ((g)); then read -rt 5 ev; else read -r ev; fi
+    rc=$?
+    ((rc == 1)) && exit
+    [[ $ev =~ ^(open|close)window\>\> ]] || ((rc > 128 || g && SECONDS - last >= 5)) && sync
+done

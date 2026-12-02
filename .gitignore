@@ -1,7 +1,6 @@
 local/
 *.log
 target/
-**/target/
 logo/
 .vscode/
 .idea/
@@ -9,3 +8,4 @@ logo/
 *~
 .cache/
 config/fish/fish_variables
+config/gtk-3.0/bookmarks

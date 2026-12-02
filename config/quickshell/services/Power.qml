@@ -5,16 +5,14 @@ import Quickshell.Services.UPower
 import qs.core
 
 Singleton {
-    id: root
-
     readonly property UPowerDevice bat: UPower.displayDevice
     readonly property bool hasBattery: bat?.isLaptopBattery ?? false
     readonly property int percent: hasBattery ? Math.round(bat.percentage * 100) : -1
     readonly property bool charging: hasBattery && (bat.state === UPowerDeviceState.Charging || bat.state === UPowerDeviceState.FullyCharged)
     readonly property string pct: hasBattery ? percent + "%" : ""
-    readonly property string icon: charging ? "󰂄"
-        : ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"][Math.round(percent / 10)]
-
+    readonly property string icon: charging ? "󰂄" : ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"][Math.round(percent / 10)]
+    readonly property var profiles: [PowerProfile.PowerSaver, PowerProfile.Balanced, PowerProfile.Performance]
+    readonly property string profileIcon: ["󰌪", "󰗑", "󰓅"][profiles.indexOf(PowerProfiles.profile)] ?? "󰗑"
     property int warned: 100
     onChargingChanged: warned = 100
     onPercentChanged: {
@@ -23,17 +21,10 @@ Singleton {
         warned = lvl
         Util.notify(lvl <= 5 ? "Battery critically low" : "Battery low", pct + " remaining", lvl <= 10 ? "critical" : "normal", "󰂃")
     }
-
-    readonly property var profiles: [PowerProfile.PowerSaver, PowerProfile.Balanced, PowerProfile.Performance]
-    readonly property string profileIcon: ["󰌪", "󰗑", "󰓅"][profiles.indexOf(PowerProfiles.profile)] ?? "󰗑"
-    function cycleProfile() {
-        const avail = PowerProfiles.hasPerformanceProfile ? profiles : profiles.slice(0, 2)
-        PowerProfiles.profile = avail[(avail.indexOf(PowerProfiles.profile) + 1) % avail.length]
-    }
-
-    function lock()     { Util.spawn(["hyprlock"]) }
-    function suspend()  { Util.spawn(["systemctl", "suspend"]) }
-    function logout()   { Hypr.exit() }
-    function reboot()   { Util.spawn(["systemctl", "reboot"]) }
+    function cycleProfile() { const a = PowerProfiles.hasPerformanceProfile ? profiles : profiles.slice(0, 2); PowerProfiles.profile = a[(a.indexOf(PowerProfiles.profile) + 1) % a.length] }
+    function lock() { Util.spawn(["hyprlock"]) }
+    function suspend() { Util.spawn(["systemctl", "suspend"]) }
+    function logout() { Hypr.exit() }
+    function reboot() { Util.spawn(["systemctl", "reboot"]) }
     function poweroff() { Util.spawn(["systemctl", "poweroff"]) }
 }

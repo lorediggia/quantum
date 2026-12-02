@@ -19,13 +19,12 @@ grim
 slurp
 wl-clipboard
 libnotify
-jq
+socat
 brightnessctl
 playerctl
 pacman-contrib
 kitty
 fish
-starship
 fastfetch
 neovim
 btop

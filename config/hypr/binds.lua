@@ -1,16 +1,12 @@
 local env = require("env")
 local M, dsp = env.mod, hl.dsp
 
-local function bind(keys, action, description, flags)
-    local with = { description = description }
-    for flag, value in pairs(flags or {}) do with[flag] = value end
-    hl.bind(keys, action, with)
-end
+local function bind(keys, action, description, flags) local w = { description = description } for k, v in pairs(flags or {}) do w[k] = v end hl.bind(keys, action, w) end
 local function shell(target, call) return dsp.exec_cmd("quickshell ipc call " .. target .. " " .. call) end
 local function toggle(surface) return shell("shell", "toggle " .. surface) end
 
 bind(M .. " + RETURN", dsp.exec_cmd(env.terminal), "Terminal")
-hl.bind("SUPER + E", hl.dsp.exec_cmd("nautilus --new-window"), { description = "Launch Nautilus in a new window" })
+bind(M .. " + E",      dsp.exec_cmd(env.files .. " --new-window"), "Files")
 bind(M .. " + B",      dsp.exec_cmd(env.browser),  "Browser")
 bind(M .. " + TAB",    toggle("launcher"),         "App launcher")
 bind(M .. " + W",      toggle("wallpapers"),       "Wallpapers")

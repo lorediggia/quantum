@@ -1,10 +1,28 @@
 #!/usr/bin/env bash
-if [[ $(hyprctl -j getoption animations.enabled | jq -r .bool) == true ]]; then
+prev=$XDG_RUNTIME_DIR/gamemode.prev-profile
+hook=${DOTFILES:-$HOME/dotfiles}/local/gamemode-hook
+
+active() { [[ $(hyprctl getoption animations.enabled) == *'bool: false'* ]]; }
+
+on() {
     hyprctl eval 'hl.config({
         animations = { enabled = false },
         decoration = { rounding = 0, blur = { enabled = false } },
         general    = { gaps_in = 0, gaps_out = 0 },
-    })'
-else
-    hyprctl reload
-fi
+    })' >/dev/null
+    [[ ! -s $prev ]] && command -v powerprofilesctl >/dev/null && powerprofilesctl get > "$prev" && powerprofilesctl set performance
+    [[ -x $hook ]] && "$hook" on
+}
+
+off() {
+    active && hyprctl reload >/dev/null
+    [[ -s $prev ]] && powerprofilesctl set "$(<"$prev")" && rm -f "$prev"
+    [[ -x $hook ]] && "$hook" off
+}
+
+case ${1:-toggle} in
+    on|off) $1 ;;
+    toggle) if active; then off; else on; fi ;;
+    status) active && echo on || echo off ;;
+    *)      echo "usage: gamemode [on|off|toggle|status]" >&2; exit 1 ;;
+esac
