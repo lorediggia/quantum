@@ -14,6 +14,6 @@ Item {
     }
     IconImage {
         anchors.fill: parent; visible: !ic.glyph; implicitSize: ic.size; asynchronous: true
-        source: ic.glyph || !ic.source ? "" : /^(\/|~|file:)/.test(ic.source) ? "file://" + Util.expand(ic.source.replace(/^file:\/\//, "")) : Util.iconUrl(ic.source)
+        source: ic.glyph || !ic.source ? "" : Util.iconUrl(Util.expand(ic.source))
     }
 }

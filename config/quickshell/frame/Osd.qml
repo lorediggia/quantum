@@ -23,6 +23,6 @@ Item {
     T {
         id: pct
         anchors { right: parent.right; rightMargin: 18; verticalCenter: parent.verticalCenter }
-        text: Math.round(Ui.osdValue * (osd.kind === "volume" ? Audio.max : 1) * 100) + "%"; color: Theme.fgA(0.55); font { pixelSize: 12; weight: Font.Medium }
+        text: Util.pct(Ui.osdValue * (osd.kind === "volume" ? Audio.max : 1)); color: Theme.fgA(0.55); font { pixelSize: 12; weight: Font.Medium }
     }
 }

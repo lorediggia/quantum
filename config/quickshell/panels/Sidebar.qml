@@ -19,7 +19,7 @@ Item {
             }
             ColumnLayout {
                 spacing: 10
-                Level { Layout.fillWidth: true; implicitHeight: 52; value: Audio.volume / Audio.max; dimmed: Audio.muted; icon: Audio.icon; label: Audio.pct(Audio.volume); onMoved: v => Audio.setVolume(v * Audio.max); onSecondary: Audio.toggleMute() }
+                Level { Layout.fillWidth: true; implicitHeight: 52; value: Audio.volume / Audio.max; dimmed: Audio.muted; icon: Audio.icon; label: Util.pct(Audio.volume); onMoved: v => Audio.setVolume(v * Audio.max); onSecondary: Audio.toggleMute() }
                 Level { Layout.fillWidth: true; implicitHeight: 52; visible: Brightness.available; value: Brightness.value; icon: Brightness.icon; label: Brightness.pct; onMoved: v => Brightness.set(v) }
             }
             Grid {
@@ -28,7 +28,7 @@ Item {
                 columns: 5; spacing: 12
                 Repeater {
                     model: ["wifi", "bluetooth", "audio", "notifications", "wallpapers", "stickers", "profile", "gamemode", "update", "settings"]
-                    Btn { required property string modelData; size: grid.cell; iconSize: 16; icon: Act.icon(modelData); onClicked: Act.run(modelData, sb.width, sb.height) }
+                    Btn { required property string modelData; size: grid.cell; iconSize: 16; icon: Act.icon(modelData); active: Act.on(modelData); dot: Act.dot(modelData); tip: Ui.names[modelData]; onClicked: Act.run(modelData, sb.width, sb.height); onRightClicked: Act.alt(modelData) }
                 }
             }
             Rectangle {

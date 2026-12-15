@@ -9,7 +9,7 @@ Singleton {
     readonly property BluetoothAdapter adapter: Bluetooth.defaultAdapter
     readonly property bool on: adapter?.enabled ?? false
     readonly property string icon: on ? "󰂯" : "󰂲"
-    readonly property var devices: [...(adapter?.devices.values ?? [])].filter(d => d.name).sort((a, b) => b.connected - a.connected || b.paired - a.paired || a.name.localeCompare(b.name))
+    readonly property var devices: [...(adapter?.devices.values ?? [])].filter(d => d.name && !/^([0-9a-f]{2}[-:]){5}[0-9a-f]{2}$/i.test(d.name)).sort((a, b) => b.connected - a.connected || b.paired - a.paired || a.name.localeCompare(b.name))
     readonly property int connected: devices.filter(d => d.connected).length
     Binding { target: root.adapter; property: "discovering"; value: Ui.open === "bluetooth"; when: root.on }
     function setPower(enable) { if (enable) Util.spawn(["rfkill", "unblock", "bluetooth"]); if (adapter) adapter.enabled = enable }

@@ -1,6 +1,7 @@
 set -g fish_greeting
 set -q DOTFILES; or set -gx DOTFILES ~/dotfiles
 fish_add_path -g ~/.local/bin
+set -p fish_function_path $DOTFILES/local/fish
 
 status is-interactive; or exit
 

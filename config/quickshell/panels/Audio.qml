@@ -1,12 +1,13 @@
 import QtQuick
 import QtQuick.Layouts
+import qs.core
 import qs.services
 import qs.widgets
 
 Panel {
     Head { icon: Audio.icon; title: Audio.sink ? Audio.name(Audio.sink) : "no output" }
-    Level { Layout.fillWidth: true; value: Audio.volume / Audio.max; dimmed: Audio.muted; icon: Audio.icon; label: Audio.muted ? "󰖁" : Audio.pct(Audio.volume); onMoved: v => Audio.setVolume(v * Audio.max); onSecondary: Audio.toggleMute() }
-    Level { Layout.fillWidth: true; value: Audio.micVolume; dimmed: Audio.micMuted; icon: Audio.micIcon; label: Audio.micMuted ? "󰍭" : Audio.pct(Audio.micVolume); onMoved: v => Audio.setMic(v); onSecondary: Audio.toggleMic() }
+    Level { Layout.fillWidth: true; value: Audio.volume / Audio.max; dimmed: Audio.muted; icon: Audio.icon; label: Audio.muted ? "󰖁" : Util.pct(Audio.volume); onMoved: v => Audio.setVolume(v * Audio.max); onSecondary: Audio.toggleMute() }
+    Level { Layout.fillWidth: true; value: Audio.micVolume; dimmed: Audio.micMuted; icon: Audio.micIcon; label: Audio.micMuted ? "󰍭" : Util.pct(Audio.micVolume); onMoved: v => Audio.setMic(v); onSecondary: Audio.toggleMic() }
     Caption { text: "Apps"; visible: Audio.streams.length > 0 }
     Repeater {
         model: Audio.streams

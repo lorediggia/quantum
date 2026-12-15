@@ -2,7 +2,6 @@
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/main/doc/json_schema.json",
   "logo": {
     "type": "kitty",
-    "source": "~/.cache/fastfetch_cover",
     "padding": { "top": 1, "left": 2, "right": 4 }
   },
   "display": {

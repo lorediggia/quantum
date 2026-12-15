@@ -16,6 +16,7 @@ Singleton {
     property alias wallDir: s.wallDir
     property alias dnd: s.dnd
     property alias caffeine: s.caffeine
+    property alias launches: s.launches
     function reset() { file.setText("{}"); Quickshell.reload(false) }
     Component.onCompleted: Quickshell.execDetached(["mkdir", "-p", stateDir, cacheDir])
     FileView {
@@ -36,6 +37,7 @@ Singleton {
             property string wallDir: "~/pictures/wal"
             property bool dnd: false
             property bool caffeine: false
+            property var launches: ({})
         }
     }
 }

@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Window
 import qs.core
 import qs.services
 

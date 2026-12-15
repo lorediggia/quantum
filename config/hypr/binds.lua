@@ -7,6 +7,7 @@ local function toggle(surface) return shell("shell", "toggle " .. surface) end
 
 bind(M .. " + RETURN", dsp.exec_cmd(env.terminal), "Terminal")
 bind(M .. " + E",      dsp.exec_cmd(env.files .. " --new-window"), "Files")
+bind(M .. " + A",      dsp.exec_cmd("nautilus-terminal"), "Terminal in Nautilus folder")
 bind(M .. " + B",      dsp.exec_cmd(env.browser),  "Browser")
 bind(M .. " + TAB",    toggle("launcher"),         "App launcher")
 bind(M .. " + W",      toggle("wallpapers"),       "Wallpapers")
@@ -32,6 +33,9 @@ bind(M .. " + mouse:273", dsp.window.resize(), "Resize window", { mouse = true }
 for _, dir in ipairs({ "left", "right", "up", "down" }) do
     bind(M .. " + " .. dir,         dsp.focus({ direction = dir }),       "Focus " .. dir)
     bind(M .. " + SHIFT + " .. dir, dsp.window.move({ direction = dir }), "Move window " .. dir)
+end
+for dir, dx in pairs({ left = -40, right = 40 }) do
+    bind(M .. " + ALT + " .. dir, dsp.window.resize({ x = dx, y = 0, relative = true }), "Resize window " .. dir, { repeating = true })
 end
 
 local numpad = { "KP_End", "KP_Down", "KP_Next", "KP_Left", "KP_Begin", "KP_Right", "KP_Home", "KP_Up", "KP_Prior" }

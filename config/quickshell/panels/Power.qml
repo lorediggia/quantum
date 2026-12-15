@@ -10,12 +10,12 @@ Panel {
     Row {
         spacing: 10
         Repeater {
-            model: [["󰌾", "lock"], ["󰤄", "suspend"], ["󰍃", "logout", 1], ["󰜉", "reboot", 1], ["󰐥", "poweroff", 1]]
+            model: [["󰌾", "hyprlock", "Lock"], ["󰤄", "systemctl suspend", "Suspend"], ["󰍃", "", "Log out", 1], ["󰜉", "systemctl reboot", "Restart", 1], ["󰐥", "systemctl poweroff", "Shut down", 1]]
             Btn {
                 required property var modelData
                 required property int index
-                size: 52; iconSize: 18; active: pw.asking === index; icon: active ? "󰄬" : modelData[0]
-                onClicked: { if (modelData[2] && !active) return pw.asking = index; Power[modelData[1]](); Ui.close() }
+                size: 52; iconSize: 18; active: pw.asking === index; icon: active ? "󰄬" : modelData[0]; tip: active ? "Click again to confirm" : modelData[2]
+                onClicked: { if (modelData[3] && !active) return pw.asking = index; modelData[1] ? Util.spawn(modelData[1]) : Hypr.dispatch("exit()"); Ui.close() }
             }
         }
     }

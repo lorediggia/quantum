@@ -11,12 +11,12 @@ Singleton {
     readonly property var packs: Array.from({ length: folders.count }, (_, i) => folders.get(i, "fileName"))
     readonly property ListModel board: ListModel {}
     function rows() { return Array.from({ length: board.count }, (_, i) => { const { src, px, py, pz, rot, size } = board.get(i); return { src, px, py, pz, rot, size } }) }
-    function top() { let z = 0; for (let i = 0; i < board.count; i++) z = Math.max(z, board.get(i).pz); return z }
+    function top() { return Math.max(0, ...rows().map(r => r.pz)) }
     function set(i, row) { for (const k in row) board.setProperty(i, k, row[k]); save.restart() }
     function drop(i) { board.remove(i); save.restart() }
     function raise(i) { set(i, { pz: top() + 1 }) }
     function add(w, h) {
-        Util.run(`find ${Util.quote(dir + "/" + Cfg.pack)} -type f -not -path '*/logo/*' -iregex '.*\\.\\(png\\|jpe?g\\|webp\\|gif\\)' | shuf -n1`, out => {
+        Util.run(["sh", "-c", `find "$0" -type f -not -path '*/logo/*' -iregex '.*\\.\\(png\\|jpe?g\\|webp\\|gif\\)' | shuf -n1`, dir + "/" + Cfg.pack], out => {
             if (!(out = out.trim())) return
             board.append({ src: "file://" + out, px: 20 + Math.random() * (w - 180), py: 60 + Math.random() * (h - 260), pz: top() + 1, rot: Math.random() * 40 - 20, size: 1, fresh: true })
             save.restart()

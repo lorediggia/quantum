@@ -14,7 +14,7 @@ Panel {
     Head {
         icon: Net.icon; title: !Net.on ? "off" : Net.active?.name ?? "disconnected"
         Refresh { visible: Net.on; onClicked: Net.rescan() }
-        Toggle { checked: Net.on; onClicked: Networking.wifiEnabled = !Net.on }
+        Toggle { checked: Net.on; onClicked: Net.toggle() }
     }
     RowLayout {
         visible: !!wf.asking; spacing: 8
@@ -22,6 +22,7 @@ Panel {
         Btn { size: 36; icon: "󰁔"; active: true; enabled: !!pass.text; onClicked: wf.submit() }
     }
     Hint { error: true; text: wf.error }
+    Hint { text: Net.on && !Net.nets.length ? "searching for networks…" : "" }
     Rows {
         values: Net.nets
         delegate: ListRow {

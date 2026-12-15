@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 a=$(tput setaf 4) y=$(tput setaf 3) g=$(tput setaf 2) d=$(tput setaf 8) r=$(tput sgr0)
+finish() { echo "$g󰄬$r"; quickshell ipc call updates clear &>/dev/null; }
 echo -n "$a󰚰$r "
 exec 3< <(checkupdates 2>/dev/null)
 aur=$(yay -Qua 2>/dev/null) repo=$(cat <&3)
@@ -9,8 +10,8 @@ if ((n)); then
     [[ $repo ]] && echo "$d$repo$r"
     [[ $aur ]] && echo "$y$aur$r"
     read -rp "$a󰚰$r [Y/n] " ok
-    [[ ${ok,,} == n* ]] || { yay -Syu --noconfirm && echo "$g󰄬$r"; }
+    [[ ${ok,,} == n* ]] || { yay -Syu --noconfirm && finish; }
 else
-    echo "$g󰄬$r"
+    finish
 fi
 read -rsn1 -p "$d…$r"

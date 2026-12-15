@@ -1,3 +1,0 @@
-NetworkManager
-bluetooth
-power-profiles-daemon

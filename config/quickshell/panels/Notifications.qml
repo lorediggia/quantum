@@ -7,8 +7,8 @@ import qs.widgets
 Panel {
     Head {
         icon: Notifs.icon; title: Cfg.dnd ? "do not disturb" : Notifs.count ? Notifs.count + " new" : "all clear"
-        Btn { size: 30; icon: "󰂛"; active: Cfg.dnd; onClicked: Notifs.toggleDnd() }
-        Btn { size: 30; icon: "󰩹"; visible: Notifs.count > 0; onClicked: Notifs.clear() }
+        Btn { size: 30; icon: "󰂛"; active: Cfg.dnd; tip: "Do not disturb"; onClicked: Notifs.toggleDnd() }
+        Btn { size: 30; icon: "󰩹"; visible: Notifs.count > 0; tip: "Clear all"; onClicked: Notifs.clear() }
     }
     ListView {
         Layout.fillWidth: true; implicitHeight: Math.min(count, 5) * 64; visible: count > 0; clip: true; model: Notifs.model

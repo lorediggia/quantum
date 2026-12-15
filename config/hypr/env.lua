@@ -1,4 +1,4 @@
-local home, cursor = os.getenv("HOME"), "Bibata-Modern-Classic"
+local home, cursor = os.getenv("HOME"), "Bibata-Modern-Ice"
 local function repo() local p = io.popen('readlink -f "$HOME/.config/hypr"'); local path = p:read("l"); p:close(); return path and path:match("^(.*)/config/hypr$") end
 local M = { dotfiles = os.getenv("DOTFILES") or repo() or home .. "/dotfiles", mod = "SUPER", terminal = "kitty", files = "nautilus", browser = "helium-browser" }
 for name, value in pairs({

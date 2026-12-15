@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+import gettext, json, os, subprocess, sys
+from urllib.parse import unquote, urlparse
+
+CLASS = "org.gnome.Nautilus"
+HOME = gettext.dgettext("nautilus", "Home")
+
+
+def run(*cmd):
+    return subprocess.run(cmd, capture_output=True, text=True).stdout
+
+
+def local_path(uri):
+    parsed = urlparse(uri)
+    if parsed.scheme == "file":
+        return unquote(parsed.path)
+    for line in run("env", "LC_ALL=C", "gio", "info", uri).splitlines():
+        if line.startswith("local path: "):
+            return line.removeprefix("local path: ")
+    return None
+
+
+def title_matches(uri, title):
+    path = unquote(urlparse(uri).path).rstrip("/")
+    home = os.path.expanduser("~")
+    return title == (os.path.basename(path) or "/") or (path == home and title == HOME)
+
+
+def focused_folder(active):
+    reply = run("busctl", "--user", "--json=short", "get-property", CLASS, "/org/freedesktop/FileManager1",
+                "org.freedesktop.FileManager1", "OpenWindowsWithLocations")
+    if not reply:
+        return None
+    windows = json.loads(reply)["data"]
+    paths = sorted(windows, key=lambda p: int(p.rsplit("/", 1)[1]))
+    clients = sorted((c for c in json.loads(run("hyprctl", "clients", "-j")) if c["class"] == CLASS),
+                     key=lambda c: int(c["stableId"], 16))
+    title = active["title"]
+    uris = []
+    if len(paths) == len(clients):
+        index = next((i for i, c in enumerate(clients) if c["address"] == active["address"]), None)
+        if index is not None:
+            uris = windows[paths[index]]
+    if not uris:
+        uris = [u for p in paths for u in windows[p]]
+        uris = [u for u in uris if title_matches(u, title)] or uris
+    uri = next((u for u in uris if title_matches(u, title)), uris[0] if uris else None)
+    return local_path(uri) if uri else None
+
+
+active = json.loads(run("hyprctl", "activewindow", "-j") or "{}")
+if active.get("class") != CLASS:
+    sys.exit()
+folder = focused_folder(active)
+if not folder or not os.path.isdir(folder):
+    folder = os.path.expanduser("~")
+if "--print" in sys.argv:
+    print(folder)
+else:
+    os.execvp("kitty", ["kitty", "--directory", folder])

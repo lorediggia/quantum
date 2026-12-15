@@ -18,6 +18,7 @@ Item {
         spacing: 18
         Row {
             visible: bar.opt.wsCount > 0; spacing: 8
+            Wheel { onStep: d => Hypr.dispatch(`focus({ workspace = "e${d > 0 ? "+" : "-"}1" })`) }
             Repeater {
                 model: bar.opt.wsCount
                 Tile {
@@ -47,6 +48,8 @@ Item {
     Row {
         id: center
         anchors.centerIn: parent; spacing: 12
+        TapHandler { onTapped: Ui.toggle("sidebar") }
+        HoverHandler { cursorShape: Qt.PointingHandCursor }
         SystemClock { id: clock; precision: bar.opt.seconds ? SystemClock.Seconds : SystemClock.Minutes }
         T { id: time; text: Qt.formatTime(clock.date, (bar.opt.clock24 ? "hh:mm" : "h:mm AP") + (bar.opt.seconds ? ":ss" : "")); font { pixelSize: 17; weight: Font.Medium; letterSpacing: 1 } }
         T { visible: bar.opt.date; anchors.baseline: time.baseline; text: Qt.formatDate(clock.date, "ddd d MMM").toUpperCase(); color: Theme.fgA(0.45); font { pixelSize: 11; weight: Font.Medium; letterSpacing: 0.8 } }
@@ -65,13 +68,10 @@ Item {
                 id: pill
                 required property string modelData
                 plain: true; size: bar.pill; icon: Act.icon(modelData); label: modelData === "battery" ? Power.pct : ""
-                active: Ui.open === modelData; lit: modelData === "caffeine" && Caffeine.active
+                active: Ui.open === modelData; lit: modelData === "caffeine" && Caffeine.active; tip: Ui.names[modelData] ?? ""; dot: Act.dot(modelData)
                 onClicked: Act.run(modelData)
-                Rectangle {
-                    visible: pill.modelData === "notifications" && Notifs.count > 0 && !Cfg.dnd
-                    anchors { top: parent.top; right: parent.right; margins: 4 }
-                    width: 5; height: 5; radius: 2.5; color: Theme.accent
-                }
+                onRightClicked: Act.alt(modelData)
+                Wheel { enabled: pill.modelData === "audio"; onStep: d => Audio.step(d) }
             }
         }
     }

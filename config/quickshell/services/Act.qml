@@ -16,6 +16,17 @@ Singleton {
         default: return Ui.icons[n] ?? "?"
         }
     }
+    function on(n) { return n === "caffeine" ? Caffeine.active : n === "notifications" ? Cfg.dnd : n === "wifi" ? Net.on : n === "bluetooth" ? Bt.on : false }
+    function dot(n) { return n === "notifications" ? Notifs.count > 0 && !Cfg.dnd : n === "update" ? Updates.pending : false }
+    function alt(n) {
+        switch (n) {
+        case "audio": return Audio.toggleMute()
+        case "wifi": return Net.toggle()
+        case "bluetooth": return Bt.setPower(!Bt.on)
+        case "notifications": return Notifs.toggleDnd()
+        default: return run(n)
+        }
+    }
     function run(n, w, h) {
         switch (n) {
         case "caffeine": return Caffeine.toggle()

@@ -23,15 +23,14 @@ Flickable {
             Tile {
                 id: plane
                 required property string modelData
-                readonly property string name: modelData
-                readonly property var ws: Hyprland.workspaces.values.find(w => w.name === name) ?? null
+                readonly property var ws: Hyprland.workspaces.values.find(w => w.name === modelData) ?? null
                 width: column.width; height: ws?.toplevels.values.length ? Math.round(width * ov.aspect) : 34; z: ov.dragged?.parent === plane ? 1 : 0
                 color: ov.target === plane ? Theme.accA(0.16) : hovered ? Theme.fgA(0.05) : Theme.fgA(0.025)
                 Behavior on height { Anim {} }
-                onClicked: { Hypr.workspace(name); Ui.close() }
+                onClicked: { Hypr.workspace(modelData); Ui.close() }
                 T {
                     anchors.fill: parent; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; fontSizeMode: Text.HorizontalFit
-                    text: Hypr.label(plane.name); color: plane.ws?.focused ? Theme.accA(0.4) : Theme.fgA(0.16)
+                    text: Hypr.label(plane.modelData); color: plane.ws?.focused ? Theme.accA(0.4) : Theme.fgA(0.16)
                     font { family: Cfg.bar.japanese ? Theme.jp : Theme.mono; pixelSize: plane.height * 0.6 }
                     Behavior on color { CAnim {} }
                 }
@@ -64,7 +63,7 @@ Flickable {
                             onCentroidChanged: if (active) { const p = column.mapFromItem(null, centroid.scenePosition); ov.target = column.childAt(p.x, p.y) }
                             onActiveChanged: {
                                 if (active) return ov.dragged = win
-                                if (ov.target && ov.target !== plane) Hypr.move(win.info.address, ov.target.name)
+                                if (ov.target && ov.target !== plane) Hypr.move(win.info.address, ov.target.modelData)
                                 ov.dragged = ov.target = null
                             }
                         }

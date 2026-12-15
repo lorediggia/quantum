@@ -72,5 +72,19 @@ PanelWindow {
     }
     Panels { id: wallpapers; edge: "bottom"; names: ["wallpapers", "pin"]; x: (frame.width - width) / 2; y: frame.height - frame.edge - height }
     Panels { id: overview; edge: "left"; names: ["overview"]; bodyW: Cfg.look.drawerW; bodyH: frame.drawerH; x: frame.edge; y: frame.drawerY - frame.rad }
+    Rectangle {
+        id: tip
+        readonly property Item src: Ui.tip
+        property real ax
+        property real ay
+        property real bh
+        property string text
+        onSrcChanged: if (src) { const p = src.mapToItem(null, src.width / 2, 0); ax = p.x; ay = p.y; bh = src.height; text = src.tip }
+        x: Util.clamp(ax - width / 2, frame.edge + 4, frame.width - width - frame.edge - 4); y: ay < frame.height / 2 ? ay + bh + 8 : ay - height - 8; z: 10
+        width: label.implicitWidth + 20; height: 26; radius: 9; color: Qt.tint(Theme.bg, Theme.fgA(0.08)); border { width: 1; color: Theme.fgA(0.08) }
+        opacity: src ? 1 : 0; visible: opacity > 0
+        Behavior on opacity { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+        T { id: label; anchors.centerIn: parent; text: tip.text; color: Theme.fgA(0.85); font { pixelSize: 11; weight: Font.Medium } }
+    }
     Panels { id: sidebar; edge: "right"; names: ["sidebar", "settings"]; bodyW: Cfg.look.drawerW; bodyH: frame.drawerH; x: frame.width - frame.edge - width; y: frame.drawerY - frame.rad }
 }

@@ -19,12 +19,7 @@ Singleton {
         const lvl = [5, 10, 20].find(l => percent <= l && l < warned)
         if (lvl === undefined || charging || !hasBattery) return
         warned = lvl
-        Util.notify(lvl <= 5 ? "Battery critically low" : "Battery low", pct + " remaining", lvl <= 10 ? "critical" : "normal", "󰂃")
+        Util.spawn(["notify-send", "-a", "Shell", "-u", lvl <= 10 ? "critical" : "normal", "-i", "󰂃", lvl <= 5 ? "Battery critically low" : "Battery low", pct + " remaining"])
     }
     function cycleProfile() { const a = PowerProfiles.hasPerformanceProfile ? profiles : profiles.slice(0, 2); PowerProfiles.profile = a[(a.indexOf(PowerProfiles.profile) + 1) % a.length] }
-    function lock() { Util.spawn(["hyprlock"]) }
-    function suspend() { Util.spawn(["systemctl", "suspend"]) }
-    function logout() { Hypr.exit() }
-    function reboot() { Util.spawn(["systemctl", "reboot"]) }
-    function poweroff() { Util.spawn(["systemctl", "poweroff"]) }
 }

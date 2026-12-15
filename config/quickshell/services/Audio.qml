@@ -20,7 +20,6 @@ Singleton {
     readonly property string icon: muted || volume <= 0 ? "󰝟" : volume < 0.33 ? "󰕿" : volume < 0.67 ? "󰖀" : "󰕾"
     readonly property string micIcon: micMuted ? "󰍭" : "󰍬"
     PwObjectTracker { objects: [root.sink, root.source, ...root.streams].filter(Boolean) }
-    function pct(v) { return Math.round(v * 100) + "%" }
     function name(n) { return n.description || n.nickname || n.name }
     function setVolume(v) { if (sink?.audio) { sink.audio.volume = Util.clamp(v, 0, max); Ui.show("volume", volume / max) } }
     function setMic(v) { if (source?.audio) { source.audio.volume = Util.clamp(v, 0, 1); Ui.show("mic", micVolume) } }

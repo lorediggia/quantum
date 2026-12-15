@@ -33,11 +33,12 @@ Item {
         RowLayout {
             spacing: 6
             Repeater {
-                model: ["󰏘", "󱔓", "󰍹", "󰋹", "󰓅"]
-                Btn { required property string modelData; required property int index; size: 34; icon: modelData; plain: !active; active: Ui.tab === index; onClicked: Ui.tab = index }
+                model: [["󰏘", "Appearance"], ["󱔓", "Bar"], ["󰍹", "Desktop"], ["󰋹", "Library"], ["󰓅", "System"]]
+                Btn { required property var modelData; required property int index; size: 34; icon: modelData[0]; tip: modelData[1]; plain: !active; active: Ui.tab === index; onClicked: Ui.tab = index }
             }
             Item { Layout.fillWidth: true }
-            Btn { size: 34; plain: !active; icon: active ? "󰄬" : "󰦛"; active: st.resetting; onClicked: st.resetting ? Cfg.reset() : st.resetting = true }
+            Btn { size: 34; plain: !active; icon: active ? "󰄬" : "󰦛"; active: st.resetting; tip: active ? "Click again to reset everything" : "Reset settings"; onClicked: st.resetting ? Cfg.reset() : st.resetting = true }
+            Timer { interval: 3000; running: st.resetting; onTriggered: st.resetting = false }
         }
         Flickable {
             Layout.fillWidth: true; Layout.fillHeight: true; clip: true; contentHeight: page.implicitHeight
@@ -132,7 +133,7 @@ Item {
                 Page {
                     n: 4
                     spacing: 16
-                    Meter { label: "CPU"; value: Math.round(Sys.cur("cpu") * 100) + "%"; a: Sys.h.cpu ?? [] }
+                    Meter { label: "CPU"; value: Util.pct(Sys.cur("cpu")); a: Sys.h.cpu ?? [] }
                     Meter { label: "Memory"; value: Sys.bytes(Sys.cur("mem") * Sys.memTotal) + " / " + Sys.bytes(Sys.memTotal); a: Sys.h.mem ?? [] }
                     Meter { visible: !!Sys.gpu; label: "GPU"; value: Sys.gpu ? `${Sys.gpu[0]}%  ·  ${Sys.bytes(Sys.gpu[1] * 1048576)}  ·  ${Math.round(Sys.gpu[3])}°` : ""; a: Sys.h.gpu ?? [] }
                     Meter { label: "Network"; value: `↓ ${Sys.bytes(Sys.cur("rx"))}/s  ↑ ${Sys.bytes(Sys.cur("tx"))}/s`; a: Sys.h.rx ?? []; b: Sys.h.tx ?? []; max: Sys.peak("rx", "tx") }
